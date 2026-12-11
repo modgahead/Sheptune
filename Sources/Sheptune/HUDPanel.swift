@@ -112,7 +112,7 @@ struct HUDView: View {
     }
 }
 
-private struct PillBackground: ViewModifier {
+struct PillBackground: ViewModifier {
     let solid: Bool
 
     func body(content: Content) -> some View {
