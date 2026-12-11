@@ -49,6 +49,7 @@ final class AppController {
         fileURL: Preferences.supportDirectory.appendingPathComponent("history.json"))
     @ObservationIgnored private lazy var hotkeys = HotkeyMonitor { [weak self] in self?.handle($0) }
     @ObservationIgnored private lazy var hud = HUDPanel(controller: self)
+    @ObservationIgnored private lazy var cursorIndicator = CursorIndicator(controller: self)
     @ObservationIgnored private var permissionTimer: Timer?
     @ObservationIgnored private var noticeTask: Task<Void, Never>?
     @ObservationIgnored private var work: Task<Void, Never>?
@@ -307,6 +308,10 @@ final class AppController {
     private func setPhase(_ newPhase: Phase) {
         phase = newPhase
         newPhase == .idle ? hud.hide() : hud.show()
+        switch newPhase {
+        case .listening, .transcribing, .polishing: cursorIndicator.show()
+        case .idle, .notice: cursorIndicator.hide()
+        }
         announce(newPhase)
     }
 
